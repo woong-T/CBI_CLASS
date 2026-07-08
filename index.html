@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>우주론은 어떻게 바뀌었을까? | RFN 기반 읽기자료</title>
+  <style>
+    :root {
+      --ink: #17202a;
+      --muted: #596579;
+      --line: #d9e1ec;
+      --paper: #fbfcff;
+      --panel: #ffffff;
+      --blue: #1d5f9f;
+      --green: #25735b;
+      --gold: #8a6418;
+      --red: #a13d38;
+      --lav: #5e5aa5;
+      --shadow: 0 10px 24px rgba(32, 45, 70, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, #eef5fb 0, #f7f9fc 280px, #f7f9fc 100%);
+      font-family: "Noto Sans KR", "Malgun Gothic", Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    header {
+      padding: 40px 20px 24px;
+      border-bottom: 1px solid var(--line);
+      background: #0e1827;
+      color: white;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #a9c8ea;
+      font-size: .9rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    h1, h2, h3 { line-height: 1.25; }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 760px;
+      margin: 16px 0 0;
+      color: #dce8f6;
+      font-size: 1.05rem;
+    }
+
+    main { padding: 24px 0 56px; }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 10px 0;
+      background: rgba(247, 249, 252, .94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .nav a, .small-button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 8px 12px;
+      color: var(--ink);
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      text-decoration: none;
+      white-space: nowrap;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(32, 45, 70, .04);
+    }
+
+    section {
+      margin: 24px 0;
+      padding: 24px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .question-box {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 1.2fr .8fr;
+      align-items: start;
+      padding: 18px;
+      background: #fff8e6;
+      border: 1px solid #ecd28e;
+      border-radius: 8px;
+    }
+
+    .question-box strong { color: #5f430a; }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .era {
+      display: block;
+      gap: 16px;
+      border: 1px solid var(--line);
+      border-left: 6px solid var(--blue);
+      border-radius: 8px;
+      background: var(--paper);
+      overflow: hidden;
+    }
+
+    .era:nth-child(2) { border-left-color: var(--green); }
+    .era:nth-child(3) { border-left-color: var(--gold); }
+    .era:nth-child(4) { border-left-color: var(--red); }
+    .era:nth-child(5) { border-left-color: var(--lav); }
+    .era:nth-child(6) { border-left-color: #2c6f89; }
+
+    .year {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #0e365d;
+    }
+
+    .era summary {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 18px;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .era summary::-webkit-details-marker { display: none; }
+    .era summary::after {
+      content: "자세히 읽기";
+      justify-self: end;
+      align-self: center;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: #17395a;
+      background: #fff;
+      font-size: .86rem;
+      font-weight: 900;
+    }
+
+    .era[open] summary::after { content: "접기"; }
+    .era h3 { margin: 0 0 8px; }
+    .era p { margin: 8px 0; }
+
+    .story {
+      padding: 0 18px 18px 146px;
+      border-top: 1px solid var(--line);
+      background: #ffffff;
+    }
+
+    .story-scene {
+      margin-top: 14px;
+      padding: 14px;
+      border-left: 4px solid #9fbad6;
+      background: #f6f9fd;
+      border-radius: 6px;
+    }
+
+    .dialogue {
+      margin: 10px 0;
+      padding-left: 14px;
+      border-left: 3px solid #d6c36f;
+      color: #303846;
+    }
+
+    .dialogue p { margin: 6px 0; }
+
+    .minihead {
+      display: inline-block;
+      margin-top: 10px;
+      color: #14395f;
+      font-weight: 900;
+    }
+
+    .hint {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 6px;
+      background: #eef5ff;
+      color: #24415f;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .prompt {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcff;
+    }
+
+    .prompt h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: #14395f;
+    }
+
+    .phase-title {
+      margin: 22px 0 10px;
+      font-size: 1.08rem;
+      color: #14395f;
+    }
+
+    .scaffold {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .step-card {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcff;
+    }
+
+    .step-card strong {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #edf3fa;
+      color: #17395a;
+      font-size: .9rem;
+    }
+
+    .question-list {
+      margin: 10px 0 0;
+      padding-left: 20px;
+    }
+
+    .question-list li { margin: 6px 0; }
+
+    textarea {
+      width: 100%;
+      min-height: 96px;
+      resize: vertical;
+      padding: 12px;
+      color: var(--ink);
+      border: 1px solid #b8c5d8;
+      border-radius: 6px;
+      font: inherit;
+      background: white;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: .95rem;
+    }
+
+    th, td {
+      padding: 10px;
+      border: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: #edf3fa;
+      color: #17395a;
+    }
+
+    details {
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 14px 16px;
+      font-weight: 900;
+      color: #17395a;
+    }
+
+    details > div { padding: 0 16px 16px; }
+
+    .source-list a {
+      color: #174f86;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .note-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .small-button {
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .share-button {
+      color: #ffffff;
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .print-only { display: none; }
+
+    @media (max-width: 760px) {
+      .question-box, .grid, .scaffold, .era summary {
+        grid-template-columns: 1fr;
+      }
+
+      section { padding: 18px; }
+      .year { font-size: 1.45rem; }
+      .era summary::after { justify-self: start; }
+      .story { padding: 0 18px 18px; }
+    }
+
+    @media print {
+      body { background: white; }
+      header, .toolbar, .note-row { display: none; }
+      section {
+        box-shadow: none;
+        page-break-inside: avoid;
+      }
+      textarea {
+        min-height: 70px;
+        border: 1px solid #888;
+      }
+      .print-only { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="eyebrow">NASA Cosmic Times 기반 질문 중심 읽기자료</p>
+      <h1>우주론은 어떻게 바뀌었을까?</h1>
+      <p class="lead">이 자료는 우주론의 역사 속에서 증거, 방법, 논쟁, 과학 공동체, 사회적 지원이 어떻게 함께 작동했는지 탐구하도록 구성한 학생용 읽기자료입니다.</p>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="wrap nav" aria-label="자료 이동">
+      <a href="#start">시작 질문</a>
+      <a href="#reading">읽기자료</a>
+      <a href="#inquiry">탐구 기록</a>
+      <a href="#teacher">교사용 RFN</a>
+      <a href="#sources">출처</a>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section id="start">
+      <h2>시작 질문</h2>
+      <div class="question-box">
+        <div>
+          <strong>논쟁적 질문</strong>
+          <p>우주에 대한 생각을 바꾸는 데 더 결정적인 역할을 한 것은 무엇이었을까?</p>
+          <p><strong>A.</strong> 새로운 관측 증거와 측정 방법 <br><strong>B.</strong> 그 증거를 검토하고 퍼뜨린 과학자 공동체와 사회적 배경</p>
+          <p>둘 중 하나를 고르고, 읽기자료의 사례를 근거로 왜 그렇게 생각하는지 설명해 보세요.</p>
+        </div>
+        <div>
+          <strong>읽기 전 생각</strong>
+          <p>A 또는 B 중 하나를 먼저 고르고, 그렇게 생각한 이유를 2-3문장으로 적어 보세요. 읽은 뒤 생각이 바뀌어도 괜찮습니다.</p>
+          <textarea data-save="prethought" aria-label="읽기 전 생각"></textarea>
+        </div>
+      </div>
+      <div class="prompt" style="margin-top:14px;">
+        <h3>떠오르는 질문</h3>
+        <p>읽기 전 또는 읽는 중에 궁금한 점을 자유롭게 적어 보세요. 정답을 바로 몰라도 괜찮습니다.</p>
+        <textarea data-save="own-questions-start"></textarea>
+      </div>
+    </section>
+
+    <section id="reading">
+      <h2>읽기자료: 여섯 장면으로 보는 우주론의 변화</h2>
+      <p>먼저 각 카드를 읽고 시대별 핵심을 파악하세요. 더 궁금한 카드를 누르면, 그 시대 과학자들이 무엇을 두고 논쟁했는지 이야기 형식으로 자세히 볼 수 있습니다.</p>
+      <div class="timeline">
+        <details class="era">
+          <summary>
+            <div class="year">1919</div>
+            <div>
+              <h3>별빛이 휘어진 날</h3>
+              <p>개기일식 때 별빛의 위치를 비교해 아인슈타인의 일반상대성이론을 시험했다. 전쟁 직후의 국제 관계와 학회 발표, 신문 보도가 이 발견의 의미를 크게 만들었다.</p>
+              <div class="hint">생각해 볼 점: 과학자들은 왜 평소가 아니라 개기일식 때 별빛을 관측했을까?</div>
+            </div>
+          </summary>
+          <div class="story">
+            <div class="story-scene">
+              <p><span class="minihead">이야기.</span> 1919년 5월, 과학자들은 태양이 달에 가려지는 순간을 기다렸다. 평소에는 태양빛이 너무 밝아 태양 가까이에 있는 별을 볼 수 없다. 하지만 개기일식이 일어나면 태양 주변의 어두운 하늘이 잠시 드러난다. 그 짧은 시간에 별 사진을 찍으면, 태양 가까이를 지나온 별빛이 원래 위치에서 살짝 밀려 보이는지 확인할 수 있다.</p>
+              <div class="dialogue">
+                <p><strong>뉴턴을 믿는 과학자:</strong> "중력은 이미 잘 설명되고 있어. 행성도 잘 돌고, 물체도 잘 떨어지잖아."</p>
+                <p><strong>아인슈타인의 생각:</strong> "하지만 중력은 힘이라기보다 시공간이 휘어진 결과일 수 있어. 빛도 그 휘어진 길을 따라갈 거야."</p>
+                <p><strong>관측자:</strong> "그렇다면 태양 옆을 지나는 별빛이 정말 휘어지는지 사진으로 비교해 보자."</p>
+              </div>
+              <p>핵심 논쟁은 "새로운 이론이 기존 이론보다 더 나은가?"였다. 뉴턴 이론은 여전히 많은 현상을 잘 설명했다. 그래서 아인슈타인의 이론이 받아들여지려면, 단순히 멋진 생각이 아니라 실제 관측으로 차이를 보여 주어야 했다. 일식 관측은 두 이론이 서로 다른 예측을 하는 드문 기회였다.</p>
+              <p>사회적 배경도 중요했다. 제1차 세계대전 직후, 독일과 영국은 막 전쟁을 끝낸 나라였다. 그런데 영국 과학자들이 독일 과학자의 이론을 검증했다. 이것은 과학이 정치적 갈등을 완전히 벗어난다는 뜻은 아니지만, 적어도 과학자들이 국제적으로 다시 대화하려는 상징이 되었다. 학회 발표와 신문 보도는 아인슈타인을 유명하게 만들었고, 일반상대성이론은 대중에게도 알려지기 시작했다.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="era">
+          <summary>
+            <div class="year">1929</div>
+            <div>
+              <h3>은하들이 멀어진다는 단서</h3>
+              <p>허블은 은하의 거리와 적색편이를 연결해 우주가 팽창한다는 해석을 강하게 만들었다. 이 과정에는 슬라이퍼의 관측, 대형 망원경, 거리 측정 논쟁이 함께 있었다.</p>
+              <div class="hint">생각해 볼 점: '멀수록 빠르게 멀어진다'는 관계를 믿으려면 어떤 측정이 정확해야 할까?</div>
+            </div>
+          </summary>
+          <div class="story">
+            <div class="story-scene">
+              <p><span class="minihead">이야기.</span> 1920년대의 천문학자들은 하늘에 보이는 나선 모양의 흐릿한 천체를 두고 고민했다. 어떤 사람은 그것이 우리 은하 안의 구름 같은 천체라고 생각했고, 어떤 사람은 우리 은하 밖의 또 다른 은하라고 생각했다. 이 차이는 엄청났다. 전자가 맞으면 우주는 우리 은하 정도의 크기이고, 후자가 맞으면 우주는 상상보다 훨씬 넓어진다.</p>
+              <div class="dialogue">
+                <p><strong>회의적인 천문학자:</strong> "저 흐릿한 나선성운들이 정말 다른 은하라고? 너무 멀어서 어떻게 알 수 있지?"</p>
+                <p><strong>허블:</strong> "밝기가 주기적으로 변하는 별을 이용하면 거리를 추정할 수 있어. 안드로메다는 우리 은하 안에 있기엔 너무 멀어."</p>
+                <p><strong>슬라이퍼의 자료:</strong> "그리고 많은 나선성운의 빛은 붉은 쪽으로 치우쳐 있어. 멀어지고 있다는 신호일 수 있지."</p>
+              </div>
+              <p>허블의 중요한 일은 거리 자료와 적색편이 자료를 연결한 것이다. 멀리 있는 은하일수록 더 빠르게 멀어지는 것처럼 보였다. 하지만 이것은 곧바로 모두가 납득한 결론은 아니었다. 거리 측정은 어렵고, 먼 은하의 밝기를 해석하는 데에는 오차가 생길 수 있다. 또 '은하가 공간 속을 날아간다'고 볼지, '공간 자체가 늘어난다'고 볼지도 생각해야 했다.</p>
+              <p>사회적 배경을 보면, 이 발견은 한 사람의 눈썰미만으로 나온 일이 아니었다. 윌슨산 천문대의 100인치 망원경 같은 거대한 장비, 분광 장치, 사진 자료, 관측소 운영, 재단의 지원이 필요했다. 우주가 커 보이기 시작할수록, 우주를 연구하는 과학도 더 큰 장비와 더 많은 사람이 필요한 일이 되었다.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="era">
+          <summary>
+            <div class="year">1955</div>
+            <div>
+              <h3>시작이 있는 우주인가, 늘 비슷한 우주인가</h3>
+              <p>팽창 우주를 어떻게 해석할지 두고 빅뱅 우주론과 정상상태 우주론이 경쟁했다. 논쟁은 논문뿐 아니라 방송과 대중 강연을 통해 널리 퍼졌다.</p>
+              <div class="hint">생각해 볼 점: 서로 다른 이론이 같은 관측 사실을 설명할 때, 과학자들은 무엇을 더 찾아야 할까?</div>
+            </div>
+          </summary>
+          <div class="story">
+            <div class="story-scene">
+              <p><span class="minihead">이야기.</span> 우주가 팽창한다는 생각이 힘을 얻자, 과학자들은 시간을 거꾸로 돌려 보았다. 지금 우주가 커지고 있다면, 과거의 우주는 더 작았을 것이다. 더 과거로 가면 더 뜨겁고 더 조밀했을까? 그렇다면 우주에는 시작이 있었을까?</p>
+              <div class="dialogue">
+                <p><strong>빅뱅 쪽 과학자:</strong> "초기 우주는 뜨겁고 조밀했을 거야. 팽창하면서 식었고, 그 과정에서 가벼운 원소가 만들어졌을 수 있어."</p>
+                <p><strong>정상상태 쪽 과학자:</strong> "하지만 우주가 특별한 시작을 가졌다고 말하는 건 너무 성급해. 우주는 늘 비슷한 모습일 수도 있어."</p>
+                <p><strong>학생의 질문:</strong> "둘 다 우주 팽창을 인정한다면, 무엇이 다른 거예요?"</p>
+              </div>
+              <p>두 이론은 우주 팽창이라는 같은 사실을 다르게 설명했다. 빅뱅 우주론은 과거의 우주가 지금과 달랐다고 보았다. 아주 뜨겁고 조밀한 초기 상태가 있었고, 우주는 시간이 지나며 식고 변했다. 정상상태 우주론은 우주가 팽창하더라도 전체 모습은 늘 비슷하다고 보았다. 새로운 물질이 아주 조금씩 생기면, 은하들이 멀어져도 우주의 평균 모습이 유지될 수 있다는 생각이었다.</p>
+              <p>이 논쟁은 과학 내부의 토론이면서 대중문화의 사건이기도 했다. '빅뱅'이라는 말은 원래 프레드 호일이 경쟁 이론을 비판적으로 부르며 사용한 표현이었다. 그런데 그 말이 오히려 널리 퍼졌다. 전후 시기의 과학 연구비 확대, 전파천문학의 발달, 원자핵물리학의 발전도 이 논쟁을 키웠다. 과학자들은 "어느 이야기가 더 마음에 드는가"가 아니라, "어느 이론이 앞으로 발견될 증거를 더 잘 예측하는가"를 두고 경쟁했다.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="era">
+          <summary>
+            <div class="year">1965</div>
+            <div>
+              <h3>우주 전체에서 들려온 희미한 신호</h3>
+              <p>Bell Labs의 안테나에서 지워지지 않는 마이크로파 신호가 발견되었다. 이 신호는 빅뱅의 잔광으로 해석되며 빅뱅-정상상태 논쟁의 방향을 크게 바꾸었다.</p>
+              <div class="hint">생각해 볼 점: 우연히 발견한 신호가 중요한 증거가 되려면 어떤 확인 과정이 필요할까?</div>
+            </div>
+          </summary>
+          <div class="story">
+            <div class="story-scene">
+              <p><span class="minihead">이야기.</span> 펜지어스와 윌슨은 처음부터 우주의 시작을 찾으려고 한 것이 아니었다. 그들은 아주 민감한 안테나로 약한 전파 신호를 측정하고 있었다. 그런데 어디를 향해도 사라지지 않는 잡음이 있었다. 낮에도 밤에도, 안테나 방향을 바꾸어도 비슷했다.</p>
+              <div class="dialogue">
+                <p><strong>윌슨:</strong> "장비 문제일까? 주변 전파가 들어온 걸까?"</p>
+                <p><strong>펜지어스:</strong> "하나씩 제거해 보자. 그래도 남는다면, 이 신호는 우리가 생각한 잡음이 아닐 수 있어."</p>
+                <p><strong>프린스턴 연구팀:</strong> "우리는 빅뱅의 잔광을 찾고 있었어. 혹시 그 신호가 바로 우주배경복사일까?"</p>
+              </div>
+              <p>여기서 중요한 점은 우연만으로 발견이 완성되지 않았다는 것이다. 신호가 정말 하늘 전체에서 오는지, 장비에서 생긴 열이나 주변 전파가 아닌지, 은하에서 오는 신호와 구별되는지 확인해야 했다. 프린스턴 연구팀의 이론적 준비와 Bell Labs의 관측이 만났을 때, '이상한 잡음'은 빅뱅의 중요한 증거가 되었다.</p>
+              <p>사회적 배경도 흥미롭다. 이 발견은 전통적인 천문대가 아니라 통신 연구소에서 나왔다. 위성 통신을 위해 만든 고성능 안테나와 냉각 기술이 우주론 연구에 뜻밖의 역할을 했다. 또 논문 출판 과정에서 관측팀과 이론팀은 서로의 역할을 구분해 발표했다. 과학 지식은 장비, 검증, 연구자 사이의 소통이 연결될 때 힘을 얻는다.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="era">
+          <summary>
+            <div class="year">1993</div>
+            <div>
+              <h3>아기 우주의 아주 작은 무늬</h3>
+              <p>COBE 위성은 우주배경복사가 완전히 매끈하지 않고 아주 작은 온도 차이를 가진다는 것을 보여 주었다. 이 차이는 은하가 만들어질 씨앗으로 해석되었다.</p>
+              <div class="hint">생각해 볼 점: 과학에서 '거의 균일하지만 완전히 같지는 않다'는 결과는 왜 중요할까?</div>
+            </div>
+          </summary>
+          <div class="story">
+            <div class="story-scene">
+              <p><span class="minihead">이야기.</span> 1965년 이후 과학자들은 우주배경복사가 빅뱅의 흔적이라는 생각에 점점 더 익숙해졌다. 그런데 새로운 문제가 생겼다. 우주배경복사가 너무 완벽하게 똑같다면, 오늘날의 은하와 별들은 어떻게 생겼을까? 처음부터 모든 곳이 똑같았다면, 물질이 한곳으로 모일 이유가 부족하다.</p>
+              <div class="dialogue">
+                <p><strong>한 과학자:</strong> "우주배경복사는 거의 똑같아 보여. 그런데 은하는 여기저기 뭉쳐 있잖아."</p>
+                <p><strong>다른 과학자:</strong> "그렇다면 아주 작은 차이가 숨어 있을 거야. 너무 작아서 더 정밀한 장비가 필요할 뿐이지."</p>
+                <p><strong>COBE 팀:</strong> "지구 밖에서 하늘 전체를 재 보자. 대기의 방해를 줄이면 작은 차이를 볼 수 있을지도 몰라."</p>
+              </div>
+              <p>COBE 위성은 우주배경복사를 하늘 전체에서 측정했다. 결과는 놀라웠다. 우주배경복사는 매우 균일했지만, 완전히 같지는 않았다. 아주 작은 온도 차이가 있었다. 이 작은 차이는 초기 우주의 밀도 차이와 연결되었고, 시간이 지나며 은하와 은하단으로 자라날 씨앗으로 해석되었다.</p>
+              <p>이 시기의 사회적 배경은 '대형 과학'이다. 위성 하나를 만들고 쏘아 올리고 자료를 분석하려면 수많은 연구자, 기술자, 예산, 컴퓨터, 기관의 계획이 필요하다. 우주론은 더 이상 칠판 위의 이론만으로 움직이지 않았다. 정밀한 관측 장비와 거대한 자료 분석이 과학 논쟁의 방향을 바꾸기 시작했다.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="era">
+          <summary>
+            <div class="year">2006</div>
+            <div>
+              <h3>보이는 것은 우주의 작은 부분</h3>
+              <p>WMAP과 초신성 관측은 우주의 나이와 성분을 더 정밀하게 제시했다. 암흑물질과 암흑에너지는 현대 우주론의 중심 질문이 되었다.</p>
+              <div class="hint">생각해 볼 점: 이름을 붙였다는 것은 그 대상을 완전히 이해했다는 뜻일까?</div>
+            </div>
+          </summary>
+          <div class="story">
+            <div class="story-scene">
+              <p><span class="minihead">이야기.</span> 과학자들은 이제 "우주가 시작되었는가?"만 묻지 않았다. "우주는 몇 살인가?", "우주는 무엇으로 이루어져 있는가?", "앞으로 우주는 어떻게 될까?"를 더 정확히 묻기 시작했다. WMAP은 COBE보다 더 정밀하게 우주배경복사의 무늬를 측정했다.</p>
+              <div class="dialogue">
+                <p><strong>예상하던 과학자:</strong> "중력이 잡아당기니까 우주의 팽창은 점점 느려질 거야."</p>
+                <p><strong>초신성 연구팀:</strong> "그런데 먼 초신성이 예상보다 어둡게 보여. 더 멀리 있는 것처럼 보인다는 뜻이야."</p>
+                <p><strong>놀란 과학자들:</strong> "그렇다면 우주의 팽창이 느려지는 게 아니라 빨라지고 있는 걸까?"</p>
+              </div>
+              <p>1998년 두 연구팀은 먼 Ia형 초신성을 관측해 우주의 팽창이 가속되고 있다는 증거를 제시했다. 이 결과는 많은 사람에게 뜻밖이었다. 과학자들은 그 원인을 설명하기 위해 '암흑에너지'라는 이름을 사용했다. 하지만 이름을 붙였다고 해서 정체를 완전히 안 것은 아니다. 암흑에너지는 지금도 현대 물리학의 큰 질문으로 남아 있다.</p>
+              <p>WMAP 자료는 우주 성분에 대한 그림을 더 정밀하게 만들었다. 보통물질은 우리가 만지고 볼 수 있는 별, 행성, 사람을 이루는 물질이다. 하지만 우주의 대부분은 보통물질이 아니라 암흑물질과 암흑에너지로 설명된다. 이 결론은 한 나라, 한 연구실, 한 망원경만의 결과가 아니었다. 국제 연구팀, 우주망원경, 지상망원경, 위성 자료, 컴퓨터 모델, 연구비와 장기 우주 정책이 함께 만든 현대 우주론의 모습이었다.</p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="inquiry">
+      <h2>탐구 기록</h2>
+      <p>먼저 읽기자료에서 확인할 수 있는 사실을 충분히 모으고, 그 사실들에서 개념 사이의 관계를 찾아 최종 주장으로 연결해 보세요.</p>
+      <h3 class="phase-title">1단계: 사실적 질문으로 근거 모으기</h3>
+      <div class="grid">
+        <div class="prompt">
+          <h3>1. 어떤 관측 증거가 나왔나요?</h3>
+          <p>1919, 1929, 1965, 1993, 2006년 자료에서 중요한 관측 증거를 찾아 적어 보세요.</p>
+          <textarea data-save="evidence"></textarea>
+        </div>
+        <div class="prompt">
+          <h3>2. 어떤 측정 방법과 장비가 쓰였나요?</h3>
+          <p>일식 사진, 스펙트럼, 안테나, 위성처럼 각 시대의 방법과 장비를 찾아 적어 보세요.</p>
+          <textarea data-save="methods"></textarea>
+        </div>
+        <div class="prompt">
+          <h3>3. 어떤 설명들이 경쟁했나요?</h3>
+          <p>뉴턴 이론과 일반상대성이론, 빅뱅 우주론과 정상상태 우주론처럼 서로 경쟁한 설명을 찾아 적어 보세요.</p>
+          <textarea data-save="competing-explanations"></textarea>
+        </div>
+        <div class="prompt">
+          <h3>4. 과학자들은 무엇을 확인했나요?</h3>
+          <p>새 관측이 기존 설명을 흔들었는지, 새 설명을 지지했는지, 아직 남은 질문을 만들었는지 정리해 보세요.</p>
+          <textarea data-save="confirmation"></textarea>
+        </div>
+        <div class="prompt">
+          <h3>5. 누가 발견을 검토하고 퍼뜨렸나요?</h3>
+          <p>학회, 논문, 연구소, NASA, 신문, 방송, 노벨상 등 발견이 인정되고 확산되는 데 등장한 사람과 기관을 찾아보세요.</p>
+          <textarea data-save="community"></textarea>
+        </div>
+        <div class="prompt">
+          <h3>6. 어떤 사회적 배경과 지원이 있었나요?</h3>
+          <p>전쟁 이후 국제 관계, 대형 망원경, Bell Labs, NASA 위성, 연구비와 국가 기관이 어떤 역할을 했는지 찾아 적어 보세요.</p>
+          <textarea data-save="conditions"></textarea>
+        </div>
+      </div>
+
+      <h3 class="phase-title">2단계: 개념적 질문으로 관계 찾기</h3>
+      <div class="grid">
+        <div class="prompt">
+          <h3>1. 증거와 설명은 어떤 관계를 맺나요?</h3>
+          <p>관측 증거는 기존 설명을 어떻게 흔들고, 새로운 설명을 어떻게 지지했나요?</p>
+          <textarea data-save="compare"></textarea>
+        </div>
+        <div class="prompt">
+          <h3>2. 과학 지식은 어떻게 인정되고 퍼지나요?</h3>
+          <p>발견이 개인의 주장에 머물지 않고 과학 지식이 되기까지 공동체의 검토와 확산 과정은 어떤 역할을 하나요?</p>
+          <textarea data-save="validation"></textarea>
+        </div>
+        <div class="prompt">
+          <h3>3. 사회적 가치와 배경은 연구에 어떤 영향을 주나요?</h3>
+          <p>사회의 관심, 시대적 상황, 연구비, 기관과 장비는 과학자가 묻는 질문과 가능한 연구에 어떤 영향을 주었나요?</p>
+          <textarea data-save="values"></textarea>
+        </div>
+      </div>
+
+      <h3 class="phase-title">3단계: 최종 주장</h3>
+      <div class="prompt">
+        <h3>논쟁적 질문에 답하기</h3>
+        <p>처음 질문에 다시 답해 보세요. A 또는 B 중 하나를 고르고, 최소 세 가지 사례를 근거로 자신의 주장을 설명하세요. 반대 입장의 근거도 하나 이상 고려해 보세요.</p>
+        <p><strong>문장 틀:</strong> 나는 A/B가 더 결정적이었다고 생각한다. 왜냐하면 첫째, ____. 둘째, ____. 셋째, ____. 물론 반대쪽도 ____라는 점에서 중요하지만, 나는 ____ 때문에 내 선택이 더 설득력 있다고 본다.</p>
+        <textarea data-save="claim"></textarea>
+        <div class="note-row">
+          <a class="small-button share-button" href="https://padlet.com/ipad586962/padlet-frnlcsft5y4x6py" target="_blank" rel="noreferrer">Padlet에 공유하기</a>
+          <button class="small-button" type="button" onclick="window.print()">인쇄</button>
+          <button class="small-button" type="button" onclick="clearNotes()">기록 지우기</button>
+        </div>
+      </div>
+
+      <div class="prompt" style="margin-top:14px;">
+        <h3>아직 남은 질문</h3>
+        <p>최종 주장을 쓴 뒤에도 남는 궁금증을 적어 보세요. 좋은 탐구는 답으로 끝나지 않고 다음 질문으로 이어질 수 있습니다.</p>
+        <textarea data-save="remaining-questions"></textarea>
+      </div>
+    </section>
+
+    <section id="teacher">
+      <h2>교사용 RFN 요소 추출</h2>
+      <p>아래 표는 Kaya & Erduran(2016)의 RFN 범주를 바탕으로 교사가 수업 중 회수할 수 있는 요소를 정리한 것입니다. 각 시대별 카드가 모든 범주를 담도록 만들기보다는, 여섯 장면 전체를 읽고 토의했을 때 RFN 범주 전체가 자연스럽게 드러나도록 구성했습니다.</p>
+
+      <details open>
+        <summary>CBI 질문 설계 메모</summary>
+        <div>
+          <p>CBI 관점에서 이 자료의 논쟁적 질문은 학생이 하나의 입장을 선택하고, 사례 근거로 정당화하며, 반대 입장을 고려하도록 설계했습니다. 따라서 질문은 "왜 그럴까?"보다 "A와 B 중 무엇이 더 결정적인가?"의 형태를 취합니다.</p>
+          <p>추가 버전에서는 학생이 곧바로 논쟁적 질문에 답하지 않도록, 사실적 질문에서 자료 근거를 모으고, 개념적 질문에서 사례 간 관계를 일반화한 뒤, 마지막에 논쟁적 질문으로 이동하도록 스캐폴딩을 명시했습니다. 학생 자유 질문 칸은 Engage, Investigate, Reflect 단계에서 질문 생성과 사고 변화를 드러내기 위한 장치입니다.</p>
+          <div class="scaffold">
+            <div class="step-card">
+              <strong>1단계 사실적 질문</strong>
+              <p>읽기자료 안에서 직접 근거를 찾는 질문입니다. 우주론 변화의 사례, 증거, 방법, 사람과 기관, 시대적 배경을 확인합니다.</p>
+              <ul class="question-list">
+                <li>어떤 관측 증거가 나왔는가?</li>
+                <li>어떤 측정 방법과 장비가 쓰였는가?</li>
+                <li>누가 발견을 검토하고 퍼뜨렸는가?</li>
+              </ul>
+            </div>
+            <div class="step-card">
+              <strong>2단계 개념적 질문</strong>
+              <p>사실적 질문에서 얻은 개념을 연결해 관계를 이끌어내는 질문입니다. 증거, 설명, 공동체, 가치, 배경 사이의 관계를 일반화합니다.</p>
+              <ul class="question-list">
+                <li>증거와 설명은 어떤 관계를 맺는가?</li>
+                <li>과학 지식은 어떻게 인정되고 퍼지는가?</li>
+                <li>사회적 가치와 배경은 연구에 어떤 영향을 주는가?</li>
+              </ul>
+            </div>
+            <div class="step-card">
+              <strong>3단계 논쟁적 질문</strong>
+              <p>입장 선택과 정당화를 요구하는 질문입니다. 학생은 A/B 중 하나를 고르고, 사실적 근거와 개념적 일반화를 사용해 주장합니다.</p>
+              <ul class="question-list">
+                <li>A: 관측 증거와 측정 방법이 더 결정적이었다.</li>
+                <li>B: 과학자 공동체와 사회적 배경이 더 결정적이었다.</li>
+                <li>반대 입장의 근거도 고려해 판단한다.</li>
+              </ul>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>질문 유형</th>
+                <th>이 자료에서의 역할</th>
+                <th>예시</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>사실적 질문</td>
+                <td>학생이 읽기자료에서 직접 근거를 찾게 함</td>
+                <td>1919년 일식 관측은 무엇을 확인하려 했는가?</td>
+              </tr>
+              <tr>
+                <td>개념적 질문</td>
+                <td>여러 시대 사례를 연결해 일반화하게 함</td>
+                <td>새로운 증거는 기존 설명과 경쟁 이론에 어떤 영향을 주는가?</td>
+              </tr>
+              <tr>
+                <td>논쟁적 질문</td>
+                <td>입장 선택, 근거 제시, 반론 고려를 통해 논증하게 함</td>
+                <td>우주론 변화에 더 결정적이었던 것은 관측 증거인가, 공동체와 사회적 배경인가?</td>
+              </tr>
+            </tbody>
+          </table>
+          <table>
+            <thead>
+              <tr>
+                <th>CBI 흐름</th>
+                <th>학생 활동</th>
+                <th>연결되는 산출물</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Engage</td>
+                <td>A/B 초기 선택, 떠오르는 질문 작성</td>
+                <td>읽기 전 생각, 학생 질문 목록</td>
+              </tr>
+              <tr>
+                <td>Investigate</td>
+                <td>시대별 카드와 이야기 읽기, 관측 증거와 방법 찾기</td>
+                <td>증거 기록, 방법 기록, 사건 순서</td>
+              </tr>
+              <tr>
+                <td>Organize</td>
+                <td>여러 사례를 설명, 인정과 확산, 가치와 배경으로 묶기</td>
+                <td>개념적 질문 답변, 잠정 일반화</td>
+              </tr>
+              <tr>
+                <td>Generalize</td>
+                <td>여러 시대에 공통으로 적용되는 관계를 한 문장으로 정리</td>
+                <td>나의 잠정 일반화</td>
+              </tr>
+              <tr>
+                <td>Transfer/Reflect</td>
+                <td>A/B 중 입장을 선택하고 근거와 반론을 포함해 주장 작성</td>
+                <td>최종 주장, 아직 남은 질문</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details>
+        <summary>RFN 핵심 범주별 추출표</summary>
+        <div>
+          <table>
+            <thead>
+              <tr>
+                <th>RFN 범주</th>
+                <th>범주 설명</th>
+                <th>이 읽기자료에서 다루는 장면</th>
+                <th>교사가 회수할 질문</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>목표와 가치</td>
+                <td>과학자가 무엇을 알고자 하며, 어떤 설명을 더 좋은 설명으로 여기는지에 관한 요소</td>
+                <td>1919년에는 더 정확한 중력 설명, 1929년에는 우주의 크기와 운동, 2006년에는 우주의 나이와 성분을 알고자 함</td>
+                <td>과학자들은 왜 기존 설명에 만족하지 않고 더 정밀한 설명을 찾으려 했을까?</td>
+              </tr>
+              <tr>
+                <td>방법과 방법론적 규칙</td>
+                <td>자료를 얻고 해석할 때 사용하는 관측 방법, 측정 절차, 비교 기준, 오차 처리 방식</td>
+                <td>개기일식 사진 비교, 세페이드 변광성 거리 측정, 적색편이 분석, 잡음 제거, 위성 기반 CMB 측정</td>
+                <td>우주는 직접 만질 수 없는데, 과학자들은 어떤 방법으로 믿을 만한 자료를 만들었을까?</td>
+              </tr>
+              <tr>
+                <td>과학적 실천</td>
+                <td>과학자가 실제로 수행하는 탐구 활동: 관측, 비교, 모델 만들기, 설명 평가, 다른 연구자와 소통하기</td>
+                <td>허블이 거리와 속도 자료를 연결함, 1955년 두 이론을 비교함, 1965년 관측팀과 이론팀의 해석이 연결됨</td>
+                <td>발견은 자료를 얻는 순간 끝났을까, 아니면 해석하고 비교하는 과정이 더 필요했을까?</td>
+              </tr>
+              <tr>
+                <td>과학 지식</td>
+                <td>과학이 만들어 낸 이론, 법칙, 모형, 개념이 어떤 성격을 갖고 어떻게 변하는지에 관한 요소</td>
+                <td>일반상대성이론, 팽창 우주, 빅뱅 우주론, 정상상태 우주론, 우주배경복사, 인플레이션, 암흑에너지</td>
+                <td>우주론의 변화는 틀린 지식을 버린 역사일까, 더 넓은 설명으로 바꿔 간 역사일까?</td>
+              </tr>
+              <tr>
+                <td>전문적 활동</td>
+                <td>과학자가 직업인으로서 수행하는 연구, 발표, 논문 작성, 장비 운영, 연구팀 활동</td>
+                <td>왕립학회 발표, 윌슨산 천문대 관측, Bell Labs 연구, Princeton 연구팀, NASA COBE와 WMAP 임무</td>
+                <td>이 발견들은 개인의 머릿속 생각만으로 이루어졌을까, 전문 연구 활동 속에서 이루어졌을까?</td>
+              </tr>
+              <tr>
+                <td>과학적 규범</td>
+                <td>과학 공동체가 신뢰할 만한 지식으로 인정하기 위해 요구하는 태도와 기준</td>
+                <td>일식 사진 비교에서 오차를 따짐, 적색편이와 거리 측정의 신뢰도를 검토함, 1965년 잡음의 원인을 하나씩 제거함</td>
+                <td>과학자들은 왜 이상한 자료를 바로 결론으로 삼지 않고, 오차와 다른 가능성을 먼저 따졌을까?</td>
+              </tr>
+              <tr>
+                <td>사회적 인증과 확산</td>
+                <td>새로운 지식이 학회, 논문, 상, 교육 자료, 언론 등을 통해 인정받고 퍼지는 과정</td>
+                <td>1919년 왕립학회와 신문 보도, 1965년 학술지 동시 발표, COBE와 WMAP 결과의 NASA 공개, 노벨상</td>
+                <td>한 연구자의 주장이 많은 사람이 배우는 과학 지식이 되려면 어떤 과정을 거쳐야 할까?</td>
+              </tr>
+              <tr>
+                <td>사회적 가치</td>
+                <td>사회가 어떤 과학 질문을 중요하게 여기고, 그 지식에 어떤 의미를 부여하는지에 관한 요소</td>
+                <td>우주의 기원에 대한 관심, 세계관의 변화, 대중 강연과 방송, NASA의 교육 자료 제공</td>
+                <td>우주의 시작과 크기에 대한 질문은 왜 과학자뿐 아니라 많은 사람들의 관심을 끌었을까?</td>
+              </tr>
+              <tr>
+                <td>사회 조직과 상호작용</td>
+                <td>과학 지식이 개인을 넘어 연구팀, 기관, 국가, 국제 협력과 경쟁 속에서 만들어지는 방식</td>
+                <td>영국 관측 원정, 윌슨산 천문대와 Lowell 관측 자료, Bell Labs와 Princeton의 연결, 초신성 국제 연구팀</td>
+                <td>이야기 속 발견들은 어떤 사람들과 기관의 연결 속에서 가능했을까?</td>
+              </tr>
+              <tr>
+                <td>정치 권력 구조</td>
+                <td>전쟁, 국가 기관, 정책 우선순위, 우주개발 체계가 과학 연구의 가능성과 방향에 영향을 주는 방식</td>
+                <td>제1차 세계대전 직후의 국제 관계, NASA 같은 국가 연구기관, 우주 임무의 선정과 운영</td>
+                <td>과학 연구는 정치와 완전히 분리되어 있었을까, 아니면 시대 상황의 영향을 받았을까?</td>
+              </tr>
+              <tr>
+                <td>재정 체계</td>
+                <td>연구비, 재단 지원, 관측 장비 제작, 위성 발사와 운영 비용이 과학 연구에 미치는 영향</td>
+                <td>대형 망원경과 관측소 운영, 통신 연구소의 고성능 안테나, NASA COBE와 WMAP 위성 임무</td>
+                <td>더 멀고 오래된 우주를 알기 위해 왜 개인의 노력만으로는 부족했을까?</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details>
+        <summary>전체 자료에서 RFN 범주가 회수되는 위치</summary>
+        <div>
+          <table>
+            <thead>
+              <tr>
+                <th>연도</th>
+                <th>주요 내용</th>
+                <th>주로 회수할 RFN 범주</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1919</td>
+                <td>개기일식 관측으로 일반상대성이론의 빛 휘어짐 예측 확인</td>
+                <td>과학 지식, 방법과 방법론적 규칙, 과학적 규범, 사회적 인증과 확산, 정치 권력 구조</td>
+              </tr>
+              <tr>
+                <td>1929</td>
+                <td>은하 거리와 적색편이 관계를 통해 팽창 우주 해석 강화</td>
+                <td>목표와 가치, 방법과 방법론적 규칙, 과학적 실천, 재정 체계, 전문적 활동</td>
+              </tr>
+              <tr>
+                <td>1955</td>
+                <td>빅뱅 우주론과 정상상태 우주론 경쟁</td>
+                <td>과학 지식, 목표와 가치, 과학적 실천, 사회적 가치, 사회적 인증과 확산</td>
+              </tr>
+              <tr>
+                <td>1965</td>
+                <td>우주배경복사 발견으로 빅뱅 이론의 관측 근거 강화</td>
+                <td>과학적 규범, 전문적 활동, 사회 조직과 상호작용, 과학 지식, 방법과 방법론적 규칙</td>
+              </tr>
+              <tr>
+                <td>1993</td>
+                <td>COBE가 CMB 미세 요동을 관측하여 구조 형성의 씨앗 확인</td>
+                <td>방법과 방법론적 규칙, 과학적 실천, 과학 지식, 재정 체계, 사회 조직과 상호작용</td>
+              </tr>
+              <tr>
+                <td>2006</td>
+                <td>WMAP과 초신성 관측으로 암흑물질·암흑에너지 중심의 현대 우주론 형성</td>
+                <td>목표와 가치, 과학 지식, 사회 조직과 상호작용, 정치 권력 구조, 재정 체계, 사회적 가치</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>수업 운영 시 특정 시대 카드 하나에서 모든 범주를 찾게 하기보다, 학생들이 여섯 장면을 연결해 "어떤 증거가 있었나", "어떤 방법을 썼나", "누가 인정했나", "어떤 사회적 조건이 필요했나"를 묻게 하는 방식이 적절합니다.</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="sources">
+      <h2>출처와 참고</h2>
+      <ul class="source-list">
+        <li>NASA Cosmic Times 메인: <a href="https://imagine.gsfc.nasa.gov/educators/programs/cosmictimes/" target="_blank" rel="noreferrer">https://imagine.gsfc.nasa.gov/educators/programs/cosmictimes/</a></li>
+        <li>1919 Gravity Bending Starlight: <a href="https://imagine.gsfc.nasa.gov/educators/programs/cosmictimes/online_edition/1919/gravity.html" target="_blank" rel="noreferrer">NASA Cosmic Times 1919</a></li>
+        <li>1929 Universe is Expanding: <a href="https://imagine.gsfc.nasa.gov/educators/programs/cosmictimes/online_edition/1929/expanding.html" target="_blank" rel="noreferrer">NASA Cosmic Times 1929</a></li>
+        <li>1955 Origin of Everything: <a href="https://imagine.gsfc.nasa.gov/educators/programs/cosmictimes/online_edition/1955/origin.html" target="_blank" rel="noreferrer">NASA Cosmic Times 1955</a></li>
+        <li>1965 Murmur of a Bang: <a href="https://imagine.gsfc.nasa.gov/educators/programs/cosmictimes/online_edition/1965/murmur.html" target="_blank" rel="noreferrer">NASA Cosmic Times 1965</a></li>
+        <li>1993 Inflation and COBE: <a href="https://imagine.gsfc.nasa.gov/educators/programs/cosmictimes/online_edition/1993/inflation.html" target="_blank" rel="noreferrer">Inflation</a>, <a href="https://imagine.gsfc.nasa.gov/educators/programs/cosmictimes/online_edition/1993/baby.html" target="_blank" rel="noreferrer">Baby Universe's 1st Picture</a></li>
+        <li>2006 WMAP and Dark Energy: <a href="https://imagine.gsfc.nasa.gov/educators/programs/cosmictimes/online_edition/2006/modern.html" target="_blank" rel="noreferrer">Seeds of Modern Universe</a>, <a href="https://imagine.gsfc.nasa.gov/educators/programs/cosmictimes/online_edition/2006/darkside.html" target="_blank" rel="noreferrer">Faster Walk on the Dark Side</a></li>
+        <li>1919년 일식 관측의 과학사와 전쟁 이후 맥락: <a href="https://royalsocietypublishing.org/rsnr/article/76/1/155/48389/The-1919-eclipse-results-that-verified-general" target="_blank" rel="noreferrer">Royal Society Notes and Records</a>, <a href="https://daily.jstor.org/bridging-the-gap-of-war-einsteins-eclipse/" target="_blank" rel="noreferrer">JSTOR Daily</a></li>
+        <li>허블, 슬라이퍼, 대형 망원경의 역할: <a href="https://airandspace.si.edu/air-and-space-quarterly/issue-15/edwin-hubble-astronomy" target="_blank" rel="noreferrer">Smithsonian Air & Space</a>, <a href="https://www.mtwilson.edu/discovering-mount-wilson-chapter-9-hubbles-law/" target="_blank" rel="noreferrer">Mount Wilson Observatory</a></li>
+        <li>빅뱅-정상상태 논쟁: <a href="https://history.aip.org/exhibits/cosmology/ideas/bigbang.htm" target="_blank" rel="noreferrer">AIP Center for History of Physics</a></li>
+        <li>우주배경복사 발견과 Bell Labs 맥락: <a href="https://www.aps.org/apsnews/2002/07/discovery-cosmic-microwave-background" target="_blank" rel="noreferrer">APS News</a></li>
+        <li>COBE와 WMAP 위성 임무: <a href="https://science.nasa.gov/mission/cobe/" target="_blank" rel="noreferrer">NASA COBE</a>, <a href="https://science.nasa.gov/mission/wmap/wmap-overview/" target="_blank" rel="noreferrer">NASA WMAP Overview</a>, <a href="https://www.nobelprize.org/prizes/physics/2006/press-release/" target="_blank" rel="noreferrer">Nobel Prize 2006 Physics</a></li>
+        <li>가속 팽창과 초신성 연구팀: <a href="https://www2.lbl.gov/supernova/" target="_blank" rel="noreferrer">Lawrence Berkeley Lab Supernova Cosmology Project</a>, <a href="https://lweb.cfa.harvard.edu/supernova/home.html" target="_blank" rel="noreferrer">High-Z Supernova Search Team</a></li>
+        <li>Kaya, E. & Erduran, S. (2016). From FRA to RFN: <a href="https://philpapers.org/rec/KAYFFT" target="_blank" rel="noreferrer">PhilPapers record</a></li>
+      </ul>
+      <p class="print-only">학생 기록은 이 브라우저에만 임시 저장됩니다.</p>
+    </section>
+  </main>
+
+  <script>
+    const fields = document.querySelectorAll("textarea[data-save]");
+
+    fields.forEach((field) => {
+      const key = "cosmic-rfn-" + field.dataset.save;
+      field.value = localStorage.getItem(key) || "";
+      field.addEventListener("input", () => localStorage.setItem(key, field.value));
+    });
+
+    function clearNotes() {
+      if (!confirm("이 브라우저에 저장된 기록을 모두 지울까요?")) return;
+      fields.forEach((field) => {
+        localStorage.removeItem("cosmic-rfn-" + field.dataset.save);
+        field.value = "";
+      });
+    }
+  </script>
+</body>
+</html>
